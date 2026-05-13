@@ -1,3 +1,3 @@
-FROM nginx:alpine
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+FROM jonasal/nginx-certbot:latest
+COPY nginx.conf /etc/nginx/user_conf.d/default.conf
 COPY html/ /usr/share/nginx/html/

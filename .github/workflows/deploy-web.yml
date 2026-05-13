@@ -66,6 +66,9 @@ jobs:
                 image: ghcr.io/${{ github.repository_owner }}/readitlater-nginx:latest
                 ports:
                   - "80:80"
+                  - "443:443"
+                environment:
+                  - CERTBOT_EMAIL=pavelyman76@gmail.com
                 depends_on:
                   - api
                 restart: always
