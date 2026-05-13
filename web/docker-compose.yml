@@ -1,0 +1,13 @@
+services:
+  nginx:
+    image: ghcr.io/${GITHUB_OWNER}/readitlater-nginx:latest
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+    restart: always
+
+  api:
+    image: ghcr.io/${GITHUB_OWNER}/readitlater-api:latest
+    env_file: .env
+    restart: always
