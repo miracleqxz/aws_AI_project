@@ -43,11 +43,11 @@ jobs:
           proxy_username: ec2-user
           proxy_key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
-            echo '${{ secrets.GITHUB_TOKEN }}' | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-            docker pull ${{ env.IMAGE }}:latest
-            docker stop summarizer || true
-            docker rm summarizer || true
-            docker run -d \
+            echo '${{ secrets.GITHUB_TOKEN }}' | sudo docker login ghcr.io -u ${{ github.actor }} --password-stdin
+            sudo docker pull ${{ env.IMAGE }}:latest
+            sudo docker stop summarizer || true
+            sudo docker rm summarizer || true
+            sudo docker run -d \
               --name summarizer \
               --restart always \
               -p 8000:8000 \

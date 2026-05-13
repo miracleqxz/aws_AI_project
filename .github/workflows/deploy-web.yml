@@ -47,6 +47,7 @@ jobs:
           username: ec2-user
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
+            sudo chown -R ec2-user:ec2-user /opt/app
             echo "GITHUB_OWNER=${{ github.repository_owner }}" > /opt/app/.env
             echo "DB_HOST=${{ secrets.DB_HOST }}" >> /opt/app/.env
             echo "DB_PORT=5432" >> /opt/app/.env
@@ -54,9 +55,9 @@ jobs:
             echo "DB_USER=${{ secrets.DB_USER }}" >> /opt/app/.env
             echo "DB_PASSWORD=${{ secrets.DB_PASSWORD }}" >> /opt/app/.env
             echo "SUMMARIZER_URL=http://${{ secrets.SUMMARIZER_HOST }}:8000" >> /opt/app/.env
-            echo '${{ secrets.GITHUB_TOKEN }}' | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-            docker pull ${{ env.NGINX_IMAGE }}:latest
-            docker pull ${{ env.API_IMAGE }}:latest
+            echo '${{ secrets.GITHUB_TOKEN }}' | sudo docker login ghcr.io -u ${{ github.actor }} --password-stdin
+            sudo docker pull ${{ env.NGINX_IMAGE }}:latest
+            sudo docker pull ${{ env.API_IMAGE }}:latest
             cd /opt/app
             cat > docker-compose.yml << 'COMPOSE'
             services:
@@ -72,5 +73,5 @@ jobs:
                 env_file: .env
                 restart: always
             COMPOSE
-            docker compose down || true
-            docker compose up -d
+            sudo /usr/local/bin/docker-compose down || true
+            sudo /usr/local/bin/docker-compose up -d
