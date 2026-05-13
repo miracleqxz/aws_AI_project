@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'summarizer/**'
+      - '.github/workflows/deploy-summarizer.yml'
   workflow_dispatch:
 
 env:
